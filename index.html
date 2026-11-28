@@ -1008,6 +1008,10 @@
             if (m) {
                 var num = +m[1];
                 var r2 = s.slice(m[0].length).replace(SCORE_PAREN_RE, '').replace(/^(?:答案|答|ANS)\s*:?\s*/i, '');
+                // 「第 1 題：【 ○ 】解析…」「第 11 題：【（3）】解析…」→ 取出括號內的答案
+                var bk = /^[【\[]\s*\(?\s*([1-5])\s*\)?\s*[】\]]/.exec(r2);
+                if (bk) return [{ val: bk[1], num: num }];
+                r2 = r2.replace(/^[【\[]\s*/, '');
                 res = parseBody(r2, false);
                 if (!res && /^[1-5]$/.test(r2.trim())) res = [{ val: r2.trim() }];
                 if (res && res.length) {
