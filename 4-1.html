@@ -12,6 +12,7 @@
         .q-btn.selected { background-color: #ef4444; color: white; border-color: #dc2626; box-shadow: 0 4px 6px -1px rgba(239, 68, 68, 0.5); transform: scale(1.05); }
         .btn-option { touch-action: manipulation; }
         .btn-option:active { transform: scale(0.95); }
+        @media (hover: hover) and (pointer: fine) { .btn-option:hover { background-color: #fde047; } .btn-option:active { background-color: #facc15; } }
         #quiz-content img { display: block; margin: 12px auto; max-width: 100%; height: auto; }
         #quiz-content .opts { margin-top: 8px; }
         #quiz-content .opt { display: inline-block; margin: 4px 22px 4px 0; }
@@ -208,7 +209,7 @@
             options.forEach(function(opt) {
                 const btn = document.createElement("button");
                 btn.textContent = opt.t;
-                btn.className = "btn-option bg-yellow-100 hover:bg-yellow-300 text-yellow-900 text-2xl md:text-3xl font-bold py-4 md:py-6 rounded-xl border-2 border-yellow-400 active:bg-yellow-400 shadow-sm";
+                btn.className = "btn-option bg-yellow-100 text-yellow-900 text-2xl md:text-3xl font-bold py-4 md:py-6 rounded-xl border-2 border-yellow-400 shadow-sm";
                 btn.onclick = function() { checkAnswer(opt.v); };
                 optionsContainer.appendChild(btn);
             });
